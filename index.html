@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UDAY COMPUTER SERVICE | Jaipur</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-decoration: none;
+      letter-spacing: 0.4px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .nav-call {
+      background: var(--primary);
+      color: #ffffff !important;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at top right, #1e40af, #0f172a 70%);
+      color: #ffffff;
+      padding: 80px 20px 64px;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      margin-bottom: 14px;
+      line-height: 1.18;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.98rem;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #ffffff;
+    }
+
+    .stats-strip {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stat h3 {
+      font-size: 1.35rem;
+      color: #ffffff;
+    }
+
+    .stat p {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Filter Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Services Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .card .icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Pricing */
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-tag {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 12px 0;
+    }
+
+    .price-list {
+      list-style: none;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .price-list li {
+      margin-bottom: 6px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 16px 20px;
+      background: none;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 20px 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* Contact Card */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 30px;
+      align-items: start;
+    }
+
+    .contact-info p {
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .contact-info a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .address-caps {
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .quick-form input,
+    .quick-form select,
+    .quick-form textarea {
+      width: 100%;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .quick-form button {
+      width: 100%;
+      padding: 13px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-form button:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .form-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* Floating WhatsApp */
+    .float-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+      z-index: 200;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+      .nav-container {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">UDAY COMPUTER SERVICE</a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="tel:+919521900383" class="nav-call">Call: 9521900383</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div id="home" class="hero">
+    <div class="hero-content">
+      <div class="badge">Trusted Computer &amp; IT Support • JAIPUR</div>
+      <h1>UDAY COMPUTER SERVICE</h1>
+      <p>Laptop &amp; Desktop repair, Windows/Software setup, Tally &amp; Office support, printer troubleshooting aur networking—fast, reliable aur affordable service.</p>
+      <div class="cta-group">
+        <a href="tel:+919521900383" class="btn btn-primary">Call: +91 9521900383</a>
+        <a href="https://walink.me/7gtskk" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp Chat</a>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat">
+          <h3>Fast Support</h3>
+          <p>Same-day diagnostics available</p>
+        </div>
+        <div class="stat">
+          <h3>Clear Pricing</h3>
+          <p>No hidden service charges</p>
+        </div>
+        <div class="stat">
+          <h3>Data Safety</h3>
+          <p>Secure backup &amp; setup</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="section-title">
+      <h2>Hamari Services</h2>
+      <p>Home users, students aur offices ke liye complete IT solutions.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterServices('all', this)">All</button>
+      <button class="tab-btn" onclick="filterServices('hardware', this)">Hardware</button>
+      <button class="tab-btn" onclick="filterServices('software', this)">Software</button>
+      <button class="tab-btn" onclick="filterServices('office', this)">Office / Tally</button>
+      <button class="tab-btn" onclick="filterServices('network', this)">Printer / Network</button>
+    </div>
+
+    <div class="grid" id="serviceGrid">
+      <div class="card service-item" data-cat="hardware">
+        <div class="icon">💻</div>
+        <h3>Laptop &amp; Desktop Repair</h3>
+        <p>Hardware diagnostics, RAM/SSD upgrade, keyboard, battery, screen replacement aur slow PC speedup.</p>
+      </div>
+
+      <div class="card service-item" data-cat="software">
+        <div class="icon">🪟</div>
+        <h3>Windows &amp; Software Setup</h3>
+        <p>Fresh Windows installation, MS Office setup, antivirus protection, driver updates aur data backup.</p>
+      </div>
+
+      <div class="card service-item" data-cat="office">
+        <div class="icon">📊</div>
+        <h3>Tally &amp; Accounting Support</h3>
+        <p>Tally installation, financial year data management, backup setup aur office billing support.</p>
+      </div>
+
+      <div class="card service-item" data-cat="network">
+        <div class="icon">🖨️</div>
+        <h3>Printer &amp; Scanner Setup</h3>
+        <p>Wi-Fi/USB printer installation, driver fixing, cartridge support aur network printer sharing.</p>
+      </div>
+
+      <div class="card service-item" data-cat="network">
+        <div class="icon">🌐</div>
+        <h3>Wi-Fi &amp; Office Networking</h3>
+        <p>Router configuration, LAN cabling setup, internet troubleshooting aur multi-PC file sharing.</p>
+      </div>
+
+      <div class="card service-item" data-cat="office">
+        <div class="icon">📄</div>
+        <h3>Online &amp; Documentation Help</h3>
+        <p>Form filling, scanning, PDF editing, digital document formatting aur basic IT assistance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" style="padding-top: 0;">
+    <div class="section-title">
+      <h2>Estimated Pricing</h2>
+      <p>Problem ke hisaab se final cost kaam shuru karne se pehle bata di jaati hai.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card price-card">
+        <div>
+          <h3>Basic Checkup &amp; Tune-Up</h3>
+          <div class="price-tag">₹299*</div>
+          <ul class="price-list">
+            <li>• Full PC / Laptop diagnostics</li>
+            <li>• Junk &amp; virus cleanup</li>
+            <li>• Basic driver update</li>
+          </ul>
+        </div>
+        <a href="https://walink.me/7gtskk" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Book on WhatsApp</a>
+      </div>
+
+      <div class="card price-card">
+        <div>
+          <h3>Windows &amp; Software Setup</h3>
+          <div class="price-tag">₹499*</div>
+          <ul class="price-list">
+            <li>• Fresh Windows installation</li>
+            <li>• Essential drivers &amp; apps</li>
+            <li>• Basic backup guidance</li>
+          </ul>
+        </div>
+        <a href="https://walink.me/7gtskk" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Book on WhatsApp</a>
+      </div>
+
+      <div class="card price-card">
+        <div>
+          <h3>Tally / Printer / Network</h3>
+          <div class="price-tag">₹399*</div>
+          <ul class="price-list">
+            <li>• Tally setup &amp; backup support</li>
+            <li>• Printer driver &amp; Wi-Fi sharing</li>
+            <li>• Router configuration</li>
+          </ul>
+        </div>
+        <a href="https://walink.me/7gtskk" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Book on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top: 0;">
+    <div class="section-title">
+      <h2>Aksar Pooche Jaane Wale Sawaal</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Kya repair ke dauran mera data safe rahega? <span>+</span></button>
+        <div class="faq-a">Haan, Windows format ya repair se pehle important files ke backup ka poora dhyan rakha jaata hai.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Service timing kya hai? <span>+</span></button>
+        <div class="faq-a">Monday se Saturday, subah 10:00 AM se shaam 8:00 PM tak.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Kya aap office/home setup ke liye bhi help karte hain? <span>+</span></button>
+        <div class="faq-a">Haan, personal laptops se lekar Tally, printer aur small office networking setups tak support available hai.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="padding-top: 0;">
+    <div class="section-title">
+      <h2>Sampark Karein</h2>
+      <p>Call, Email ya WhatsApp par seedha message bhejein.</p>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-info">
+        <p><strong>Business Name:</strong> UDAY COMPUTER SERVICE</p>
+        <p><strong>Phone / Calling:</strong> <a href="tel:+919521900383">+91 9521900383</a></p>
+        <p><strong>WhatsApp:</strong> <a href="https://walink.me/7gtskk" target="_blank" rel="noopener noreferrer">https://walink.me/7gtskk</a></p>
+        <p><strong>Email:</strong> <a href="mailto:SERVICEUDAYCOMPUTER@GMAIL.COM">SERVICEUDAYCOMPUTER@GMAIL.COM</a></p>
+        <p><strong>Timing:</strong> Monday – Saturday, 10:00 AM – 8:00 PM</p>
+        <p><strong>Address:</strong> <span class="address-caps">JAIPUR, RAJASTHAN, INDIA</span></p>
+      </div>
+
+      <form class="quick-form" onsubmit="sendToWhatsApp(event)">
+        <input type="text" id="custName" placeholder="Aapka Naam" required />
+        <input type="text" id="custPhone" placeholder="Mobile Number" required />
+        <select id="custService">
+          <option value="Laptop / Desktop Repair">Laptop / Desktop Repair</option>
+          <option value="Windows & Software Setup">Windows &amp; Software Setup</option>
+          <option value="Tally & Accounting Support">Tally &amp; Accounting Support</option>
+          <option value="Printer & Scanner Setup">Printer &amp; Scanner Setup</option>
+          <option value="Wi-Fi / Networking">Wi-Fi / Networking</option>
+        </select>
+        <textarea id="custIssue" rows="3" placeholder="Apni problem likhein..." required></textarea>
+        <button type="submit">WhatsApp par Inquiry Bhejein</button>
+        <p class="form-note">Direct chat link: <a href="https://walink.me/7gtskk" target="_blank" rel="noopener noreferrer">walink.me/7gtskk</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://walink.me/7gtskk" target="_blank" rel="noopener noreferrer" class="float-wa">WhatsApp Chat</a>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 UDAY COMPUTER SERVICE | JAIPUR, RAJASTHAN, INDIA | +91 9521900383</p>
+  </footer>
+
+  <script>
+    function filterServices(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.service-item').forEach(item => {
+        item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+      btn.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
+    }
+
+    function sendToWhatsApp(event) {
+      event.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const service = document.getElementById('custService').value;
+      const issue = document.getElementById('custIssue').value.trim();
+      const text = encodeURIComponent(
+        `Hello UDAY COMPUTER SERVICE,\nName: ${name}\nPhone: ${phone}\nService: ${service}\nIssue: ${issue}`
+      );
+      window.open(`https://wa.me/919521900383?text=${text}`, '_blank');
+    }
+  </script>
+</body>
+</html>
