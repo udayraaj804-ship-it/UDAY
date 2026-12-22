@@ -10,6 +10,8 @@
       --primary-dark: #1d4ed8;
       --whatsapp: #16a34a;
       --whatsapp-dark: #15803d;
+      --upi: #5f259f;
+      --upi-dark: #4c1d95;
       --bg: #f8fafc;
       --surface: #ffffff;
       --text: #0f172a;
@@ -31,12 +33,11 @@
       line-height: 1.6;
     }
 
-    /* Sticky Navbar */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -64,7 +65,7 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 15px;
     }
 
     nav a {
@@ -87,7 +88,6 @@
       font-size: 0.88rem !important;
     }
 
-    /* Hero Section */
     .hero {
       background: radial-gradient(circle at top right, #1e40af, #0f172a 70%);
       color: #ffffff;
@@ -126,7 +126,7 @@
     .cta-group {
       display: flex;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 36px;
     }
@@ -136,11 +136,13 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 24px;
+      padding: 12px 22px;
       border-radius: 10px;
       font-weight: 700;
       text-decoration: none;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
+      border: none;
+      cursor: pointer;
       transition: transform 0.15s, opacity 0.2s;
     }
 
@@ -157,6 +159,21 @@
     .btn-whatsapp {
       background: var(--whatsapp);
       color: #ffffff;
+    }
+
+    .btn-upi {
+      background: var(--upi);
+      color: #ffffff;
+    }
+
+    .btn-upi:hover {
+      background: var(--upi-dark);
+    }
+
+    .btn-outline {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
     .stats-strip {
@@ -182,7 +199,6 @@
       margin: 0;
     }
 
-    /* Sections */
     section {
       max-width: 1120px;
       margin: 0 auto;
@@ -205,7 +221,6 @@
       margin: 0 auto;
     }
 
-    /* Filter Tabs */
     .tabs {
       display: flex;
       justify-content: center;
@@ -233,7 +248,6 @@
       border-color: var(--primary);
     }
 
-    /* Services Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -270,7 +284,6 @@
       font-size: 0.94rem;
     }
 
-    /* Pricing */
     .price-card {
       display: flex;
       flex-direction: column;
@@ -278,7 +291,7 @@
     }
 
     .price-tag {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       font-weight: 800;
       color: var(--text);
       margin: 12px 0;
@@ -295,7 +308,77 @@
       margin-bottom: 6px;
     }
 
-    /* FAQ */
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .payment-card {
+      background: var(--surface);
+      border: 2px solid #e9d5ff;
+      border-radius: 16px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(95, 37, 159, 0.06);
+    }
+
+    .qr-box {
+      text-align: center;
+      background: #faf5ff;
+      border: 1px dashed #c084fc;
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .qr-box img {
+      width: 210px;
+      height: 210px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .qr-box p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .upi-id-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--upi);
+      margin: 12px 0 18px;
+      word-break: break-all;
+    }
+
+    .pay-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .copy-msg {
+      font-size: 0.88rem;
+      color: var(--whatsapp-dark);
+      font-weight: 600;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
     .faq-list {
       max-width: 780px;
       margin: 0 auto;
@@ -335,7 +418,6 @@
       display: block;
     }
 
-    /* Contact Card */
     .contact-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -400,7 +482,6 @@
       margin-top: 10px;
     }
 
-    /* Floating WhatsApp */
     .float-wa {
       position: fixed;
       right: 20px;
@@ -436,7 +517,6 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <div class="nav-container">
       <a href="#home" class="brand">UDAY COMPUTER SERVICE</a>
@@ -444,6 +524,7 @@
         <a href="#home">Home</a>
         <a href="#services">Services</a>
         <a href="#pricing">Pricing</a>
+        <a href="#payment">Pay Online</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
         <a href="tel:+919521900383" class="nav-call">Call: 9521900383</a>
@@ -451,7 +532,6 @@
     </div>
   </header>
 
-  <!-- Hero -->
   <div id="home" class="hero">
     <div class="hero-content">
       <div class="badge">Trusted Computer &amp; IT Support • JAIPUR</div>
@@ -460,6 +540,7 @@
       <div class="cta-group">
         <a href="tel:+919521900383" class="btn btn-primary">Call: +91 9521900383</a>
         <a href="https://walink.me/7gtskk" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp Chat</a>
+        <a href="#payment" class="btn btn-upi">Pay Online (UPI)</a>
       </div>
 
       <div class="stats-strip">
@@ -479,7 +560,6 @@
     </div>
   </div>
 
-  <!-- Services -->
   <section id="services">
     <div class="section-title">
       <h2>Hamari Services</h2>
@@ -498,180 +578,4 @@
       <div class="card service-item" data-cat="hardware">
         <div class="icon">💻</div>
         <h3>Laptop &amp; Desktop Repair</h3>
-        <p>Hardware diagnostics, RAM/SSD upgrade, keyboard, battery, screen replacement aur slow PC speedup.</p>
-      </div>
-
-      <div class="card service-item" data-cat="software">
-        <div class="icon">🪟</div>
-        <h3>Windows &amp; Software Setup</h3>
-        <p>Fresh Windows installation, MS Office setup, antivirus protection, driver updates aur data backup.</p>
-      </div>
-
-      <div class="card service-item" data-cat="office">
-        <div class="icon">📊</div>
-        <h3>Tally &amp; Accounting Support</h3>
-        <p>Tally installation, financial year data management, backup setup aur office billing support.</p>
-      </div>
-
-      <div class="card service-item" data-cat="network">
-        <div class="icon">🖨️</div>
-        <h3>Printer &amp; Scanner Setup</h3>
-        <p>Wi-Fi/USB printer installation, driver fixing, cartridge support aur network printer sharing.</p>
-      </div>
-
-      <div class="card service-item" data-cat="network">
-        <div class="icon">🌐</div>
-        <h3>Wi-Fi &amp; Office Networking</h3>
-        <p>Router configuration, LAN cabling setup, internet troubleshooting aur multi-PC file sharing.</p>
-      </div>
-
-      <div class="card service-item" data-cat="office">
-        <div class="icon">📄</div>
-        <h3>Online &amp; Documentation Help</h3>
-        <p>Form filling, scanning, PDF editing, digital document formatting aur basic IT assistance.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing -->
-  <section id="pricing" style="padding-top: 0;">
-    <div class="section-title">
-      <h2>Estimated Pricing</h2>
-      <p>Problem ke hisaab se final cost kaam shuru karne se pehle bata di jaati hai.</p>
-    </div>
-
-    <div class="grid">
-      <div class="card price-card">
-        <div>
-          <h3>Basic Checkup &amp; Tune-Up</h3>
-          <div class="price-tag">₹299*</div>
-          <ul class="price-list">
-            <li>• Full PC / Laptop diagnostics</li>
-            <li>• Junk &amp; virus cleanup</li>
-            <li>• Basic driver update</li>
-          </ul>
-        </div>
-        <a href="https://walink.me/7gtskk" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Book on WhatsApp</a>
-      </div>
-
-      <div class="card price-card">
-        <div>
-          <h3>Windows &amp; Software Setup</h3>
-          <div class="price-tag">₹499*</div>
-          <ul class="price-list">
-            <li>• Fresh Windows installation</li>
-            <li>• Essential drivers &amp; apps</li>
-            <li>• Basic backup guidance</li>
-          </ul>
-        </div>
-        <a href="https://walink.me/7gtskk" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Book on WhatsApp</a>
-      </div>
-
-      <div class="card price-card">
-        <div>
-          <h3>Tally / Printer / Network</h3>
-          <div class="price-tag">₹399*</div>
-          <ul class="price-list">
-            <li>• Tally setup &amp; backup support</li>
-            <li>• Printer driver &amp; Wi-Fi sharing</li>
-            <li>• Router configuration</li>
-          </ul>
-        </div>
-        <a href="https://walink.me/7gtskk" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Book on WhatsApp</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" style="padding-top: 0;">
-    <div class="section-title">
-      <h2>Aksar Pooche Jaane Wale Sawaal</h2>
-    </div>
-
-    <div class="faq-list">
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Kya repair ke dauran mera data safe rahega? <span>+</span></button>
-        <div class="faq-a">Haan, Windows format ya repair se pehle important files ke backup ka poora dhyan rakha jaata hai.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Service timing kya hai? <span>+</span></button>
-        <div class="faq-a">Monday se Saturday, subah 10:00 AM se shaam 8:00 PM tak.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Kya aap office/home setup ke liye bhi help karte hain? <span>+</span></button>
-        <div class="faq-a">Haan, personal laptops se lekar Tally, printer aur small office networking setups tak support available hai.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" style="padding-top: 0;">
-    <div class="section-title">
-      <h2>Sampark Karein</h2>
-      <p>Call, Email ya WhatsApp par seedha message bhejein.</p>
-    </div>
-
-    <div class="contact-card">
-      <div class="contact-info">
-        <p><strong>Business Name:</strong> UDAY COMPUTER SERVICE</p>
-        <p><strong>Phone / Calling:</strong> <a href="tel:+919521900383">+91 9521900383</a></p>
-        <p><strong>WhatsApp:</strong> <a href="https://walink.me/7gtskk" target="_blank" rel="noopener noreferrer">https://walink.me/7gtskk</a></p>
-        <p><strong>Email:</strong> <a href="mailto:SERVICEUDAYCOMPUTER@GMAIL.COM">SERVICEUDAYCOMPUTER@GMAIL.COM</a></p>
-        <p><strong>Timing:</strong> Monday – Saturday, 10:00 AM – 8:00 PM</p>
-        <p><strong>Address:</strong> <span class="address-caps">JAIPUR, RAJASTHAN, INDIA</span></p>
-      </div>
-
-      <form class="quick-form" onsubmit="sendToWhatsApp(event)">
-        <input type="text" id="custName" placeholder="Aapka Naam" required />
-        <input type="text" id="custPhone" placeholder="Mobile Number" required />
-        <select id="custService">
-          <option value="Laptop / Desktop Repair">Laptop / Desktop Repair</option>
-          <option value="Windows & Software Setup">Windows &amp; Software Setup</option>
-          <option value="Tally & Accounting Support">Tally &amp; Accounting Support</option>
-          <option value="Printer & Scanner Setup">Printer &amp; Scanner Setup</option>
-          <option value="Wi-Fi / Networking">Wi-Fi / Networking</option>
-        </select>
-        <textarea id="custIssue" rows="3" placeholder="Apni problem likhein..." required></textarea>
-        <button type="submit">WhatsApp par Inquiry Bhejein</button>
-        <p class="form-note">Direct chat link: <a href="https://walink.me/7gtskk" target="_blank" rel="noopener noreferrer">walink.me/7gtskk</a></p>
-      </form>
-    </div>
-  </section>
-
-  <!-- Floating WhatsApp -->
-  <a href="https://walink.me/7gtskk" target="_blank" rel="noopener noreferrer" class="float-wa">WhatsApp Chat</a>
-
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2026 UDAY COMPUTER SERVICE | JAIPUR, RAJASTHAN, INDIA | +91 9521900383</p>
-  </footer>
-
-  <script>
-    function filterServices(cat, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.service-item').forEach(item => {
-        item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'block' : 'none';
-      });
-    }
-
-    function toggleFaq(btn) {
-      const item = btn.parentElement;
-      item.classList.toggle('open');
-      btn.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
-    }
-
-    function sendToWhatsApp(event) {
-      event.preventDefault();
-      const name = document.getElementById('custName').value.trim();
-      const phone = document.getElementById('custPhone').value.trim();
-      const service = document.getElementById('custService').value;
-      const issue = document.getElementById('custIssue').value.trim();
-      const text = encodeURIComponent(
-        `Hello UDAY COMPUTER SERVICE,\nName: ${name}\nPhone: ${phone}\nService: ${service}\nIssue: ${issue}`
-      );
-      window.open(`https://wa.me/919521900383?text=${text}`, '_blank');
-    }
-  </script>
-</body>
-</html>
+        <p>
